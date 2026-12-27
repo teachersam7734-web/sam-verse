@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sam Verse</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c1720'/%3E%3Cpath d='M46 17H24L17 24V32H46V40L39 47H17' stroke='%23ffdb96' stroke-width='6' fill='none'/%3E%3C/svg%3E">
-<style>
+<style>#topgame .brand{visibility:hidden}
 *{box-sizing:border-box} :root{font:14px/1.35 "Segoe UI",Helvetica,Arial,sans-serif;color:#252529;--red:#a12235;--line:#dededc;--panel:rgba(255,255,255,.92);--pad:clamp(16px,2.7vw,44px);--edge:max(22px,env(safe-area-inset-bottom))}
 body{margin:0;overflow:hidden;background:#201c1a;height:100dvh;user-select:none}
 [hidden]{display:none!important}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline-offset:-4px} canvas:active{cursor:grabbing}
@@ -528,7 +528,7 @@ nav[aria-label="Avatar actions"] #shoot[hidden]{pointer-events:none;visibility:h
 #game #deck4,#game #folio4,#game #cinema4{pointer-events:auto;font:14px/1.26 "Segoe UI",sans-serif}
 #game #deck4{--tint:#ae4924;position:absolute;top:66px;right:16px;width:min(342px,93vw);max-height:calc(100dvh - 82px);overflow:auto;z-index:6;border:1px solid #fff3;border-radius:26px;box-shadow:0 24px 60px #08071875;background:radial-gradient(ellipse at 18% 0%,var(--tint),transparent 56%),#101219ed;backdrop-filter:blur(22px);padding:14px 18px 18px;color:#fff8ee;scrollbar-width:thin}
 #deck4 .bar4,#folio4 .bar4,#cinema4 .bar4{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#deck4 .art4{display:block;background:url('Penthouse/album.png') 0 0/300% 200%;width:36px;height:36px;flex:none;border-radius:7px}
+#deck4 .art4{display:block;background:url('Penthouse/album.webp') 0 0/300% 200%;width:36px;height:36px;flex:none;border-radius:7px}
 #deck4 #hero4{width:93px;height:93px;border-radius:15px;box-shadow:0 5px 16px #0005}
 #deck4 #piece4{display:block;font:600 19px/1.13 "Segoe UI";letter-spacing:-.4px;margin:6px 0}
 #game .tiny4{font:bold 10px/1.4 "Segoe UI";letter-spacing:2.4px;color:#ffe1b9}
@@ -1138,9 +1138,11 @@ Create a photorealistic 3D artist's texture reference sheet of this man's left h
 (async()=>{
  const status=document.getElementById('preparing6')
  try{
- const r=await fetch('room-32c5af558.bin')
+ const r=await fetch('room-9e9020a61.bin')
  if(!r.ok)throw Error(r.status)
- const blob=await new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'text/javascript'}}).blob()
+ let bytes=0
+ const stream=r.body.pipeThrough(new TransformStream({transform(chunk,c){bytes+=chunk.length;c.enqueue(chunk);status.textContent='Entering Sam Verse · '+Math.min(100,Math.floor(100*bytes/14785294))+'%'}}))
+ const blob=await new Response(stream.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'text/javascript'}}).blob()
  const url=URL.createObjectURL(blob),script=document.createElement('script')
  script.src=url;script.onload=()=>URL.revokeObjectURL(url)
  script.onerror=()=>status.textContent='Room unavailable. Reload to try again.'
