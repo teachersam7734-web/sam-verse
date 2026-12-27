@@ -1149,4 +1149,35 @@ Create a photorealistic 3D artist's texture reference sheet of this man's left h
  document.body.append(script)
  }catch(e){status.textContent='Room unavailable. Check your connection and reload.';console.error(e)}
 })()
+</script><script>
+/* Small assets share the origin's HTTP cache with the room. Keep every optional object above 10 MB out of this queue. */
+window.SAM.ready.then(async()=>{
+ const items={"album.webp":257304,"track-0.mp3":4867404,"pages/p0-1.jpg":401695,"pages/p1-01.jpg":491720,"pages/p2-01.jpg":640144,"track-1.mp3":1585301,"track-2.mp3":2129066,"track-3.mp3":8596490,"track-4.mp3":3385640,"track-5.mp3":5280006,"track-7.mp3":6027466}
+ const conn=navigator.connection,delay=ms=>new Promise(r=>setTimeout(r,ms))
+ if(conn?.saveData||/^(slow-)?2g$|^3g$/.test(conn?.effectiveType||''))return
+ let until=performance.now()+1800,active
+ const defer=()=>{until=performance.now()+4500;active?.abort()}
+ document.addEventListener('pointerdown',defer,{passive:true,capture:true})
+ document.addEventListener('keydown',defer)
+ try{
+ for(const [name,size] of Object.entries(items)){
+  if(size>10000000)continue
+  while(document.hidden||performance.now()<until)await delay(400)
+  if(window.requestIdleCallback)await new Promise(r=>requestIdleCallback(()=>r(),{timeout:1000}))
+  const url='Penthouse/'+name
+  if(performance.getEntriesByName(new URL(url,location.href).href).length)continue
+  active=new AbortController()
+  try{
+   if(name.endsWith('.mp3')){
+    const response=await fetch(url,{priority:'low',signal:active.signal,cache:'force-cache'})
+    if(response.ok&&Number(response.headers.get('Content-Length'))<=10000000)await response.blob()
+    else active.abort()
+   }else{
+    const img=new Image();img.fetchPriority='low';img.src=url;await img.decode()
+   }
+  }catch{}
+  await delay(400)
+ }
+ }finally{document.removeEventListener('pointerdown',defer,true);document.removeEventListener('keydown',defer)}
+},()=>{})
 </script></body></html>
