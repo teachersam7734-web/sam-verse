@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sam Verse</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231c1720'/%3E%3Cpath d='M46 17H24L17 24V32H46V40L39 47H17' stroke='%23ffdb96' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box} :root{font:14px/1.35 "Segoe UI",Helvetica,Arial,sans-serif;color:#252529;--red:#a12235;--line:#dededc;--panel:rgba(255,255,255,.92);--pad:clamp(16px,2.7vw,44px);--edge:max(22px,env(safe-area-inset-bottom))}
+body{margin:0;overflow:hidden;background:#201c1a;height:100dvh;user-select:none}
+[hidden]{display:none!important}canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline-offset:-4px} canvas:active{cursor:grabbing}
+header,.tools,button,nav,.row,.brand,.controls,.modes,.hint{display:flex;align-items:center}
+header{position:absolute;inset:var(--pad) var(--pad) auto;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}.brand{gap:16px}.logo{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.08em;font-weight:800;line-height:1;font-family:Arial,sans-serif}
+.logo::after{content:"";display:inline-block;width:.19em;height:.19em;border-radius:50%;background:var(--red);margin-left:.10em}
+.brand span{border-left:1px solid #bcbdbd;color:#545558;padding:3px 0 3px 16px;font-weight:500;letter-spacing:-.02em}
+button{color:inherit;background:transparent;justify-content:center;cursor:pointer;border:none;font:inherit;font-weight:500;gap:8px;transition:background .16s,color .16s,box-shadow .16s,transform .15s;border-radius:12px;padding:0;min-width:40px;height:40px;touch-action:manipulation}
+button:hover{background:#e8e8e7}button:active{transform:scale(.96)}button:focus-visible,input:focus-visible{outline:2px solid #c44554;outline-offset:3px}svg{width:21px;height:21px;stroke-width:1.75;pointer-events:none}
+button[aria-pressed=true]{background:#f6e8eb;color:#991a30}.tools{gap:8px}.tools button{background:#ffffffa8;border:1px solid #ffffff8f;border-radius:50%}.tools button:hover{background:white}
+.glass{border:1px solid #fff9;background:var(--panel);box-shadow:0 12px 32px #211e2710,0 2px 6px #19151e08,inset 0 0 0 1px #fff8;backdrop-filter:blur(14px)}
+.controls{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);flex-direction:column;gap:12px}
+.modes{flex-direction:column;border-radius:18px;padding:5px;gap:4px}
+.modes button[aria-pressed=true]{background:#262629;color:white}.modes svg{width:22px;height:22px}
+nav{position:absolute;bottom:var(--edge);left:50%;transform:translateX(-50%);padding:7px;gap:4px;border-radius:23px}
+nav button{height:55px;min-width:76px;padding:0 12px;border-radius:16px;flex-direction:column;gap:3px;font-size:12px;font-weight:600}
+nav .divider{height:31px;background:var(--line);width:1px;margin:0 5px}
+#scatter{background:var(--red);color:white;min-width:140px;flex-direction:row;gap:7px;font-size:14px}#scatter:hover{background:#871328}#scatter svg{width:23px;height:23px}
+.hint{position:absolute;bottom:calc(var(--edge) + 24px);left:var(--pad);gap:10px;font-size:12px;font-weight:500;color:#57585a;pointer-events:none}
+.hint svg{width:18px;height:18px}
+aside{position:absolute;top:50%;transform:translateY(-50%);left:var(--pad);width:246px;border-radius:20px;padding:16px 21px 20px;max-height:calc(100dvh - 200px);overflow:auto}
+.row{justify-content:space-between}h2{font-size:17px;font-weight:600;letter-spacing:-.03em;margin:0}aside button{margin-right:-9px}label{display:block;font-size:13px;font-weight:500;margin:12px 0 2px}output{float:right;color:#666;font-variant-numeric:tabular-nums}
+input{display:block;accent-color:var(--red);width:100%;cursor:pointer;margin:0}#clear{font-size:12px;color:#77172a;background:#f5e9ec;width:100%;height:32px;margin:19px 0 0}
+#loader{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#eceeed;z-index:5;transition:opacity .28s;color:#58595a;letter-spacing:.03em}
+#amount{width:196px;position:absolute;bottom:calc(var(--edge) + 83px);left:50%;transform:translateX(-50%);border-radius:16px;padding:11px 15px}
+#amount label{margin:0 0 6px;font-size:12px}
+@media(max-width:1060px){.hint{display:none}}
+@media(max-width:680px){
+ :root{--edge:max(12px,env(safe-area-inset-bottom))}header{top:16px}.brand{gap:10px}.brand span{padding-left:10px;font-size:12px}
+ nav{width:min(97vw,463px);padding:5px;gap:1px;border-radius:19px}
+ nav button{min-width:0;flex:1;padding:0 3px;height:51px;font-size:11px;border-radius:13px}
+ nav .divider{margin:0 3px}#scatter{flex:1.6;min-width:0;font-size:10px;gap:3px;flex-direction:column}
+ .controls{right:10px;gap:7px}.modes{padding:3px;gap:2px;border-radius:15px}.modes button{min-width:34px;height:36px}
+ .modes svg{width:19px;height:19px}.tools{gap:5px}.tools button{min-width:36px;height:36px}
+ aside{top:auto;bottom:calc(var(--edge) + 75px);left:10px;transform:none;width:min(78vw,270px);max-height:37dvh;padding:9px 16px 15px}
+ aside label{margin-top:5px}#amount{bottom:calc(var(--edge) + 72px)}
+}
+@media(max-height:560px){header{top:10px}.hint,.brand span{display:none}:root{--edge:7px}.controls{top:48%;gap:3px;right:8px}.modes{padding:2px;gap:1px}.modes button{height:31px;min-width:33px}.tools{margin-right:47px}nav button{height:41px;flex-direction:row;min-width:60px}nav{bottom:6px;padding:4px}aside{max-height:calc(100dvh - 125px)}#amount{bottom:64px}}
+#suit{background:#1b2636;color:#f5fbff;min-width:134px;flex-direction:row;font-size:14px;gap:7px}
+#suit svg{color:#8ce4ff;width:23px;height:23px}#suit:hover{background:#293e54}#suit[aria-pressed=true]{background:#114564;color:white}
+body.flight .brand,body.flight .brand span,body.flight .hint{color:#e6f4ff}
+@media(max-width:720px){nav{width:min(97vw,530px);gap:1px}nav button{min-width:0;flex:1;padding:0 2px;font-size:11px;flex-direction:column}#suit,#scatter{flex:1.55;min-width:0;font-size:clamp(9px,2.52vw,11px);gap:3px;flex-direction:column}nav .divider{display:none}}
+@media(max-width:380px){nav button{font-size:10px}#suit,#scatter{font-size:8px}nav{padding:4px}}
+#fracture{position:fixed;inset:0;z-index:25;pointer-events:auto;cursor:default}
+#shoot{--build:0%;color:#35160a;min-width:110px;font-size:14px;flex-direction:row;background:#ffc26d;box-shadow:inset 0 1px 0 #fff7;gap:6px}
+#shoot:hover{background:#ffcf86}#shoot:disabled{background:linear-gradient(90deg,#9ce9fb var(--build),#dce8f1 var(--build));color:#0a3445;cursor:default}
+#shoot svg{height:22px;width:22px}
+@media(max-width:1180px){body.armed .hint{display:none}}
+@media(max-width:870px){
+ body.armed nav{width:min(97vw,740px);gap:2px}
+ body.armed nav button{min-width:0;flex:1;padding:2px;font-size:11px;flex-direction:column}
+ body.armed nav .divider{display:none}
+ body.armed nav #shoot,body.armed nav #suit,body.armed nav #scatter{flex:1.55;min-width:0;flex-direction:column;font-size:clamp(9px,2.4vw,12px);gap:2px}
+}
+@media(max-width:560px){
+ body.armed nav #talk,body.armed nav #smile{display:none}
+ body.armed nav #shoot{flex:1.45}
+}
+@media(max-width:359px){body.armed nav #pose{display:none}}
+
+.tools #editFit{border-radius:24px;padding:0 15px;letter-spacing:-.01em;font-size:13px;font-weight:600;gap:7px}
+.tools #editFit[aria-expanded=true]{background:#29292c;color:white}
+#editFit svg,#fitting svg{height:18px;width:18px}
+#fitting{padding:12px 18px 14px;width:286px;max-height:calc(100dvh - 186px);scrollbar-width:thin;z-index:2}
+#fitting button{margin-right:0;font-size:12px}
+#fitting button:disabled{opacity:.33;cursor:default}
+.history,.tabs,.savegroup,.legend,.guideHead{display:flex;align-items:center}
+.history{margin-right:-6px}
+.history button,.guideHead button{width:32px;min-width:32px;height:32px}
+#closeFit{margin-left:4px}
+.tabs{background:#eaeae9;padding:3px;border-radius:12px;gap:2px;margin:12px 0}
+.tabs button{height:30px;flex:1;padding:0 8px;letter-spacing:-.01em;font-weight:500;min-width:0;border-radius:9px;color:#666669}
+.tabs button[aria-pressed=true]{color:#252529;background:#fff;box-shadow:0 1px 3px #0001;font-weight:600}
+.fitpage label{margin:11px 1px 1px;font-size:12.5px}
+.fitpage input{height:16px}
+.guideHead,.legend,.savegroup{justify-content:space-between}
+.guideHead span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13px}
+#fitting #plot{width:100%;height:66px;display:block;background:#f7f7f6;border-radius:10px;margin-top:3px}
+.legend{font-size:11px;color:#55565b;margin:4px 2px 6px;justify-content:flex-start;gap:16px}
+.legend span:before{display:inline-block;content:"";width:13px;height:2px;background:#35363a;vertical-align:middle;margin-right:6px}
+.legend span+span:before{background:#a12235}
+#guideText{font-size:12px;line-height:1.45;color:#606065;margin-bottom:12px}
+#fitting .secondary,#downloadFit{width:100%;border-radius:11px;font-weight:600}
+#fitting .secondary{background:#f5e9ec;color:#852034;height:35px}
+.savegroup{margin:10px 0 5px;border-top:1px solid var(--line);padding-top:7px;gap:3px}
+.savegroup button{height:36px;flex:1;gap:5px}
+#fitting #downloadFit{background:var(--red);color:white;font-size:13px}
+#fitting #downloadFit:hover{background:#841a2b}
+#editorMsg{float:none;font-size:12px;text-align:center;padding-top:8px}#editorMsg:not([hidden]){display:block}
+@media(max-width:850px){#fitting{width:247px;padding:10px 14px 13px}.fitpage label{margin-top:7px}}
+@media(max-width:680px){#fitting{max-height:37dvh;width:min(81vw,308px);padding:8px 14px 12px}.tabs{margin:6px 0}#fitting .row{position:sticky;top:-8px;background:#fff;border-radius:8px;z-index:2}.tools #editFit{padding:0 11px}.tools #editFit svg,.brand span{display:none}.fitpage label{margin-top:5px}}
+@media(max-height:560px){#fitting{max-height:calc(100dvh - 132px);top:56px;bottom:auto;transform:none;width:min(42vw,267px)}}
+
+#fitting .tabs button{padding:0 5px}
+#openProfile{margin-top:13px}
+#faceRows label{margin:6px 1px 0}
+#fitFace .guideHead{margin-top:-6px}
+#fitting #plot{height:61px}
+@media(min-width:681px) and (max-height:790px){.fitpage label{margin-top:7px}.tabs{margin:8px 0}#faceRows label{margin-top:4px}#openProfile{margin-top:9px}#fitting #plot{height:55px}#guideText{margin:8px 0}}
+@media(max-width:680px){#fitting .tabs{position:sticky;top:24px;z-index:2}#fitting .row{background:#fff;z-index:3}}
+
+.shapeSections,#skullAngles{display:flex;align-items:center;gap:4px}
+.shapeSections{padding-bottom:7px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.shapeSections button,#skullAngles button{flex:1;height:28px;border-radius:9px}
+.shapeSections button{font-weight:600}
+#skullAngles button{color:#535358;border:1px solid #dedede}
+#skullAngles button:hover{background:#e8e8e7;color:#222}
+@media(min-height:760px) and (min-width:681px){#shapeHead label{margin-top:10px}}
+@media(max-width:680px){#skullAngles button{height:31px}}
+
+/* Penthouse • controls */
+body::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0b07074f,transparent 17%,transparent 80%,#0d0a0a4d);z-index:0}
+header,.controls,nav,.hint,#amount,aside,#loader{z-index:2}
+.brand,.brand span,.hint,body.flight .hint,body.flight .brand span{color:#fff8ed;text-shadow:0 2px 6px #0009}
+.brand span{border-color:#ffffff64;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600}
+.logo::after{background:#ffc58c}
+.tools button,nav.glass,.modes.glass,.shadeUI{background:#1b1919cf;color:#fff8ee;border:1px solid #fff3;box-shadow:0 6px 26px #0e080529,inset 0 1px #fff1;backdrop-filter:blur(19px)}
+.tools button:hover,.modes button:hover,nav button:hover,.shadeUI button:hover{background:#53483f}
+.tools #explore,.tools #leaveGame{padding:0 16px;font-weight:650;font-size:13px;border-radius:22px;border-color:#ffe7c0;background:#ffdea9;color:#2c1e16}
+.tools #explore:disabled{opacity:.52;cursor:wait}.tools #explore:hover,.tools #leaveGame:hover{background:#fff1d2}
+.modes button[aria-pressed=true],nav button[aria-pressed=true]{color:#241b15;background:#ffdfad}
+nav .divider{background:#fff3}
+#scatter,#suit{background:#ffffff10;color:#fff8ef;border:1px solid #ffffff27}
+#scatter:hover,#suit:hover,#suit[aria-pressed=true]{background:#514742}#scatter svg{color:#ffcb90}#suit svg{color:#a6e2fc}
+@media(max-width:540px){.tools #editFit{font-size:0;gap:0;padding:0}.tools #editFit svg{display:block}.tools{gap:5px}.tools #explore{padding:0 12px}}
+@media(max-width:375px){header{left:10px;right:10px}.tools button{min-width:34px;height:34px}.tools #explore{font-size:12px;gap:4px;padding:0 9px}}
+
+body.playing #scene{outline:none}body.playing>header,body.playing>.controls,body.playing>nav,body.playing>.hint,body.playing>#amount,body.playing>aside{display:none!important}
+#game{position:fixed;inset:0;pointer-events:none;color:#fff;z-index:5;--gold:#ffdfad;--ink:#221c18}
+#game button,#game #stick,#reader{pointer-events:auto}
+#topgame{position:absolute;top:var(--pad);left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;z-index:3}
+#lockLook[aria-pressed=true],#pins[aria-pressed=true]{color:var(--gold);border-color:#ffdea985}
+#reticle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:100%;background:#fff;box-shadow:0 0 2px 1px #0007}
+#game.hasTarget #reticle{width:13px;height:13px;border:1px solid #fff9;background:transparent}
+#movement,#toast{position:absolute;bottom:var(--pad);left:50%;transform:translateX(-50%);border-radius:24px;padding:12px 19px;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:opacity 1s}
+#movement i{height:13px;width:1px;background:#fff3;margin:0 7px}
+#movement b,#toast{color:var(--gold)}
+#toast{bottom:calc(var(--pad) + 60px);padding:9px 16px}
+#usebox{position:absolute;top:60%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px}
+#usebox button{font-size:14px;border-radius:30px;white-space:nowrap;padding:9px 17px}
+#usebox strong{font-weight:550}
+#usebox span{background:var(--gold);color:var(--ink);font-weight:700;border-radius:5px;width:21px;height:21px;line-height:21px;font-size:12px}
+#targets button{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:none;will-change:transform;transition:none}
+#targets button::before,#targets button::after{content:"";position:absolute;border-radius:50%;width:18px;height:18px;border:1px solid #ffe4bb;background:#120d07a3;box-shadow:0 2px 8px #0005;transition:all .16s}
+#targets button::after{width:5px;height:5px;background:#ffe5bd;box-shadow:0 0 8px #ffae5899}
+#targets button:hover::before,#targets button:focus-visible::before{width:28px;height:28px;background:#362213df}
+#targets span{display:none;position:absolute;bottom:46px;color:#ffeed3;white-space:nowrap;background:#141112de;padding:7px 12px;border-radius:18px;font-size:13px}
+#targets button:is(:hover,:focus-visible) span{display:block}
+#stick{position:absolute;left:max(20px,var(--pad));bottom:max(20px,var(--pad));border-radius:50%;width:104px;height:104px;touch-action:none;display:grid;place-items:center;opacity:.76;cursor:grab}
+#stick div{width:44px;height:44px;border-radius:50%;background:#fff4;border:1px solid #fff6;pointer-events:none}
+#liftControls{position:absolute;right:var(--pad);bottom:var(--pad);display:grid;gap:10px}
+#liftControls button{border-radius:50%;width:46px;height:46px;touch-action:none}
+#reader{position:absolute;inset:0;z-index:7;background:#120d084f;display:grid;place-items:center;backdrop-filter:blur(8px)}
+#reader section{max-height:92dvh;overflow:auto;position:relative;box-shadow:0 18px 84px #0008;overscroll-behavior:contain}
+#reader .dismiss{position:absolute;right:16px;top:17px;border-radius:50%;background:#80808022;height:32px;min-width:32px}
+#reader .dismiss svg{width:18px}
+#gadget{width:min(310px,91vw);padding:26px 19px 16px;background:radial-gradient(ellipse at 87% 2%,#46666f,transparent 58%),linear-gradient(155deg,#142331,#0c101b 66%,#241c1c);border-radius:42px;outline:2px solid #a48e75;border:6px solid #100f10}
+#notch{position:absolute;left:50%;transform:translateX(-50%);top:9px;height:16px;width:71px;background:#0b0b0d;border-radius:12px}
+#clock{font-size:52px;font-weight:300;letter-spacing:-.05em;text-align:center;margin-top:12px}
+#today{text-align:center;color:#e0e9ec;font-size:13px}
+.gadgetLabel{letter-spacing:.22em;font-size:10px;font-weight:650;margin:32px 0 14px}
+#remoteBtns{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#remoteBtns button{border-radius:19px;height:89px;background:#ffffff13;display:flex;align-items:flex-start;flex-direction:column;padding:13px;gap:2px;font-weight:600;transition:filter .15s}
+#remoteBtns button:hover{filter:brightness(1.11)}
+#remoteBtns svg{margin-bottom:5px;width:18px;height:18px}
+#remoteBtns small{opacity:.7;font-weight:450}
+#remoteBtns button[aria-pressed=true]{background:#ffe5bd;color:#29221b}
+#drop,#resume{margin:16px auto 0;padding:0 12px;border-radius:24px;font-size:13px}
+#drop:hover{background:#ffffff1a}
+#instructions{width:min(426px,91vw);border-radius:23px;padding:30px}
+
+
+
+
+#illustration{height:clamp(72px,21dvh,173px);border-radius:7px;background-size:cover;background-position:center}
+.turn{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.turn button,#resume{background:#372c23;color:#ffebc6;padding:0 18px;border-radius:35px}
+#instructions h2{font-size:22px;margin:0 0 22px}
+#instructions p{line-height:1.55;color:#f7ebdc}
+#resume{background:var(--gold);color:var(--ink);font-weight:600;margin-top:26px}
+@media(max-width:890px){#movement{bottom:22%;font-size:12px;padding:10px 12px}#toast{bottom:33%}#usebox{top:55%}}
+@media(max-height:540px){#movement{bottom:5%;font-size:12px}#stick{width:88px;height:88px}}
+@media(pointer:coarse),(max-width:550px){#lockLook{display:none}}@media(max-width:550px){#movement{max-width:84vw;text-align:center;white-space:normal;line-height:1.35}#toast{max-width:93vw;bottom:31%;white-space:normal}#stick{bottom:26px}#topgame .brand span{display:none}}
+
+</style><style>
+header{justify-content:flex-end!important}
+#editFit,#fitting,#panel,nav[aria-label="Avatar actions"]>:not(#suit):not(#shoot){display:none!important}
+nav[aria-label="Avatar actions"]{width:max-content!important;max-width:96vw;padding:6px;gap:0;overflow:hidden;border-radius:26px;bottom:max(15px,env(safe-area-inset-bottom))}
+nav[aria-label="Avatar actions"] button:is(#suit,#shoot){min-width:0!important;flex:none!important;display:flex;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;font-size:14px!important;font-weight:600;height:54px;border-radius:20px;white-space:nowrap;margin:0;padding:0!important}
+nav[aria-label="Avatar actions"] #suit{order:2;width:min(151px,44vw)}
+nav[aria-label="Avatar actions"] #shoot,nav[aria-label="Avatar actions"] #shoot[hidden]{display:flex!important;order:1;overflow:hidden;opacity:1;width:min(124px,40vw);margin-right:7px;transition:width .38s cubic-bezier(.22,.8,.2,1), opacity .26s,margin .38s}
+nav[aria-label="Avatar actions"] #shoot[hidden]{pointer-events:none;visibility:hidden;width:0;margin:0;opacity:0;border:none}
+@media(max-height:520px){nav[aria-label="Avatar actions"] button:is(#suit,#shoot){height:42px}nav[aria-label="Avatar actions"]{bottom:6px}}
+@media(prefers-reduced-motion:reduce){nav #shoot{transition:none!important}}
+#preparing6{position:fixed;inset:0;display:grid;place-content:center;background:#171410;color:#ffddae;z-index:200;font:600 14px system-ui;letter-spacing:.03em;text-align:center}
+#preparing6::after{content:'';margin-top:16px;height:2px;background:linear-gradient(90deg,transparent,#ffda9d,transparent);animation:start6 1.4s infinite ease-in-out}
+@keyframes start6{0%,100%{opacity:.12;transform:scaleX(.25)}50%{opacity:1;transform:scaleX(1)}}
+</style></head>
+<body><div id="preparing6" role="status">Entering Sam Verse</div>
+<canvas id="scene" tabindex="0" aria-label="SAM, interactive 3D model. Drag to orbit, scroll to zoom, hold Shift and drag to pan. Arrow keys rotate."></canvas>
+<header><div class="tools">
+<button id="explore" title="Explore the room in first person (G)" aria-label="Explore the room in first person (G)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-device-gamepad"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z" />
+  <path d="M6 12h4m-2 -2v4" />
+  <path d="M15 11l0 .01" />
+  <path d="M18 13l0 .01" />
+</svg> Explore</button><button id="editFit" aria-controls="fitting" aria-expanded="false" title="Edit the model" aria-label="Edit the model"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-adjustments-alt"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 8h4v4h-4z" />
+  <path d="M6 4l0 4" />
+  <path d="M6 12l0 8" />
+  <path d="M10 14h4v4h-4z" />
+  <path d="M12 4l0 10" />
+  <path d="M12 18l0 2" />
+  <path d="M16 5h4v4h-4z" />
+  <path d="M18 4l0 1" />
+  <path d="M18 9l0 11" />
+</svg> </button><button id="reset" title="Reset view and pose (R)" aria-label="Reset view and pose (R)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-restore"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />
+  <path d="M3 4.001v5h5" />
+  <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg></button><button id="full" title="Full screen (F)" aria-label="Full screen (F)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrows-maximize"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M16 4l4 0l0 4" />
+  <path d="M14 10l6 -6" />
+  <path d="M8 20l-4 0l0 -4" />
+  <path d="M4 20l6 -6" />
+  <path d="M16 20l4 0l0 -4" />
+  <path d="M14 14l6 6" />
+  <path d="M8 4l-4 0l0 4" />
+  <path d="M4 4l6 6" />
+</svg></button>
+</div></header>
+<section class="controls" aria-label="View controls">
+<div class="modes glass"><button id="body" title="Full body (1)" aria-label="Full body (1)" aria-pressed="true"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-body-scan"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+  <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+  <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+  <path d="M12 8m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M10 17v-1a2 2 0 1 1 4 0v1" />
+  <path d="M8 10c.666 .666 1.334 1 2 1h4c.666 0 1.334 -.334 2 -1" />
+  <path d="M12 11v3" />
+</svg></button><button id="bust" title="Portrait (2)" aria-label="Portrait (2)" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-user-square-rounded"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 13a3 3 0 1 0 0 -6a3 3 0 0 0 0 6z" />
+  <path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z" />
+  <path d="M6 20.05v-.05a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v.05" />
+</svg></button><button id="face" title="Face detail (3)" aria-label="Face detail (3)" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-face-id"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 8v-2a2 2 0 0 1 2 -2h2" />
+  <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+  <path d="M16 20h2a2 2 0 0 0 2 -2v-2" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" />
+  <path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
+</svg></button><button id="cloth" title="Fabric detail (4)" aria-label="Fabric detail (4)" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-shirt"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0" />
+</svg></button></div>
+<div class="modes glass"><button id="plus" title="Zoom in (+)" aria-label="Zoom in (+)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-plus"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 5l0 14" />
+  <path d="M5 12l14 0" />
+</svg></button><button id="minus" title="Zoom out (−)" aria-label="Zoom out (−)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-minus"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 12l14 0" />
+</svg></button><button id="spin" title="Auto orbit" aria-label="Auto orbit" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-rotate-3d"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" />
+  <path d="M22 11l-3 3" />
+  <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" />
+  <path d="M3 12.5v5.5l5 3" />
+  <path d="M8 15.545l5 -3.03" />
+</svg></button></div></section>
+<div class="hint"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-move"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5" />
+  <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5" />
+  <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5" />
+  <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+  <path d="M2.541 5.594a13.487 13.487 0 0 1 2.46 -1.427" />
+  <path d="M14 3.458c1.32 .354 2.558 .902 3.685 1.612" />
+</svg> Drag to orbit</div>
+<div id="game" hidden>
+ <div id="topgame">
+  <div class="brand"><div class="logo">SAM</div><span id="pointView">First person</span></div>
+  <div class="tools"><button id="phoneShortcut" title="Phone (P)" aria-label="Phone remote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="21" height="21"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M10 5h4M10 19h4"/></svg></button><button id="lockLook" aria-pressed="false" title="Free mouse look (F)" aria-label="Free mouse look (F)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-mouse"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 3m0 4a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4z" />
+  <path d="M12 7l0 4" />
+</svg></button><button id="pins" aria-pressed="true" title="Toggle object markers (H)" aria-label="Toggle object markers (H)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-point"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+</svg></button><button id="guide" title="Show controls" aria-label="Show controls"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-device-gamepad"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M2 6m0 2a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2z" />
+  <path d="M6 12h4m-2 -2v4" />
+  <path d="M15 11l0 .01" />
+  <path d="M18 13l0 .01" />
+</svg></button><button id="leaveGame" title="Return to orbit (Esc)" aria-label="Return to orbit (Esc)"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-back"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 11l-4 4l4 4m-4 -4h11a4 4 0 0 0 0 -8h-1" />
+</svg> Orbit</button></div>
+ </div>
+ <div id="targets"></div>
+ <div id="reticle"></div>
+ <div id="movement" class="shadeUI"><b>W A S D</b> Move<i></i>Drag to look<i></i><b>E</b> Use<i></i>Click a marker to walk over</div>
+ <div id="stick" class="shadeUI"><div></div></div>
+ <div id="usebox"><button id="useObject" class="shadeUI" hidden><span>E</span><strong></strong></button><button id="stand" class="shadeUI" hidden>Stand up</button></div>
+ <div id="liftControls" hidden><button class="shadeUI" id="higher" aria-label="Rise"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-up"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 15l6 -6l6 6" />
+</svg></button><button class="shadeUI" id="lower" aria-label="Descend"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-down"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M6 9l6 6l6 -6" />
+</svg></button></div>
+ <div id="toast" class="shadeUI" hidden role="status"></div>
+ <script>window.roomQueue=["ISS Song", "MONTAGEM MORRIGAN", "MONTAGEM KALI", "The River", "No Rain"]</script>
+<style>
+#game #deck4,#game #folio4,#game #cinema4{pointer-events:auto;font:14px/1.26 "Segoe UI",sans-serif}
+#game #deck4{--tint:#ae4924;position:absolute;top:66px;right:16px;width:min(342px,93vw);max-height:calc(100dvh - 82px);overflow:auto;z-index:6;border:1px solid #fff3;border-radius:26px;box-shadow:0 24px 60px #08071875;background:radial-gradient(ellipse at 18% 0%,var(--tint),transparent 56%),#101219ed;backdrop-filter:blur(22px);padding:14px 18px 18px;color:#fff8ee;scrollbar-width:thin}
+#deck4 .bar4,#folio4 .bar4,#cinema4 .bar4{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#deck4 .art4{display:block;background:url('Penthouse/album.png') 0 0/300% 200%;width:36px;height:36px;flex:none;border-radius:7px}
+#deck4 #hero4{width:93px;height:93px;border-radius:15px;box-shadow:0 5px 16px #0005}
+#deck4 #piece4{display:block;font:600 19px/1.13 "Segoe UI";letter-spacing:-.4px;margin:6px 0}
+#game .tiny4{font:bold 10px/1.4 "Segoe UI";letter-spacing:2.4px;color:#ffe1b9}
+#deck4 #songs4{display:grid;gap:3px}
+#deck4 #songs4 button{display:flex;width:100%;height:46px;justify-content:flex-start;padding:4px 10px;gap:12px;font-size:13px;font-weight:600}
+#deck4 #songs4 button span{font:11px Consolas;color:#f1dbbb}
+#deck4 button:hover,#folio4 button:hover,#cinema4 button:hover{background:#ffffff1a}
+#deck4 button[aria-pressed=true],#cinema4 button[aria-pressed=true]{color:#ffdfa9;background:#fff2}
+#deck4 .bar4 button,#folio4 .bar4 button{border-radius:24px;padding:0 12px;color:#fff2df}
+#deck4 #run4,#folio4 #listen4{background:#ffe5bd;color:#231916}
+#game #seek4,#game #soundSeek{appearance:auto;accent-color:#ffd49f;height:12px;background:none;padding:0;margin:6px 0;cursor:pointer;width:100%;border:0;min-width:40px}
+#deck4 #stamp4{white-space:nowrap;font:12px Consolas;opacity:.81}
+#game #gadget{padding:18px 16px 10px;scrollbar-width:thin}
+#game #clock{font-size:30px;margin:16px 0 0}
+#game #gadget .gadgetLabel{margin:11px 0 6px}
+#game #remoteBtns button{height:60px;font-size:12px;display:grid;grid-template-columns:22px 1fr;grid-template-rows:1fr 1fr;gap:0 4px;justify-items:start;padding:11px}
+#game #remoteBtns svg{grid-row:span 2;align-self:center}
+#game #remoteBtns small{font-size:10px}
+#cinema4{margin-top:9px;border-radius:18px;background:#0004;padding:8px}
+#game #cinema4 button{font:600 12px "Segoe UI";height:30px;padding:0 7px;display:flex;justify-content:flex-start;width:100%}
+#game #cinema4 #power4{color:#ffa995;width:auto}
+#game #cinema4 #music4{background:#b3daf627;justify-content:center;margin-top:5px}
+#reader #folio4{background:radial-gradient(ellipse at 50% 25%,#544437,#191819 73%);color:#fff3dc;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;width:100vw;height:100dvh;max-height:100dvh;overflow:hidden;padding:10px 18px 14px}
+#folio4 .bar4{width:min(100%,1020px);margin:auto}
+#folio4 #title4{font:italic 22px/1.1 Georgia,serif;flex:1}
+#folio4 #desk4{overflow:auto;perspective:1500px;display:flex;align-items:safe center;justify-content:safe center;scrollbar-width:thin;scrollbar-color:#d6b68e #0002;padding:10px}
+#page4{flex:none;position:relative;background:#fff9ed;box-shadow:0 1px #bbb09f,1px 3px #eee2d1,2px 4px #847565,3px 6px #ebddcd,4px 9px 23px #0009;transform-origin:left center}
+#page4::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2c18092e,transparent 1.5%,#8d765417 3%,transparent 7%,transparent 98%,#4220151a)}
+#page4 img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;user-select:none}
+
+#folio4 #count4{font:13px Consolas;white-space:nowrap}
+#folio4 #soundSeek{width:min(14vw,178px)}
+#folio4 button:disabled{opacity:.34}
+#game #listen4 svg{height:19px;width:19px}
+@media(max-width:620px){#reader #folio4{padding:7px 4px 9px}#folio4 #title4{font-size:16px}#folio4 .bar4{gap:3px}#folio4 .bar4 button{padding:0 6px;font-size:12px}#folio4 #soundSeek{display:none}#deck4 #hero4{width:75px;height:75px}}
+
+#reader #tray4{position:absolute;inset:62px 0 60px;z-index:4;padding:22px max(16px,5vw);background:linear-gradient(145deg,#2c2622f9,#121214fd);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,40vw),1fr));align-content:start;overflow:auto;gap:14px;scrollbar-width:thin}
+#reader #tray4 button{margin:auto;min-width:0;width:100%;height:auto;max-width:235px;display:grid;gap:9px;justify-items:center;border:1px solid #fff2;padding:10px;font-size:12px}
+#reader #tray4 button[aria-current=true]{border-color:#e6c095;color:#ffdea6;background:#ffd19914}
+#reader #tray4 img{width:100%;height:145px;object-fit:contain;filter:drop-shadow(2px 6px 6px #0005)}
+#reader #count4[aria-expanded=true]{background:#faf0d828}
+#reader #count4 svg{width:16px;height:16px}
+#game #folio4 button:focus-visible,#game #deck4 button:focus-visible{outline:2px solid #ebc188;outline-offset:0}
+#game #folio4 button:focus:not(:focus-visible){outline:0}
+#game #folio4 #shut4:focus{outline:none;background:#fff2}
+#game #page4{border-radius:1px 5px 5px 1px;overflow:hidden}
+
+#reader #folio4{background:radial-gradient(ellipse at 42% 23%,#52412d77,transparent 58%),radial-gradient(ellipse at 68% 63%,#152c38,#0e1219 85%);gap:3px;padding:12px 18px}
+#reader #folio4:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(120deg,#ffdfa803 0 1px,transparent 1px 5px)}
+#reader #folio4 .turns5{width:max-content;gap:14px;justify-content:center;position:relative}
+#reader #flipR,#reader #flipL{border:1px solid #e8c79966;background:#0d101755;font:32px/1 Georgia;color:#ffe1ad;border-radius:50%;height:42px;width:42px;padding:0 0 5px}
+#reader #flipR:hover,#reader #flipL:hover{background:#ffdeaa;color:#201c1a;transform:scale(1.08)}
+#reader #count4{letter-spacing:.07em;color:#ffdfb4}
+#reader #page4{background:transparent;box-shadow:1px 2px #665847,2px 3px #ab9579,3px 4px #655841,0 13px 38px #000b;border-radius:2px;transform-origin:center}
+#reader #page4 img{object-fit:fill}
+#reader #desk4{padding:9px}
+.leaf5{position:absolute;pointer-events:none;z-index:3;perspective:1600px;transform-style:preserve-3d}
+.leaf5 div{position:absolute;top:0;height:100%;backface-visibility:hidden;transform-origin:center}
+@media(max-height:520px){#reader #folio4{padding:2px 9px;gap:0}#reader #folio4 .bar4 button{height:30px}}
+#targets #go-tv span{bottom:auto;top:42px}#game #go-tv span{pointer-events:none}</style>
+<div id="deck4" hidden role="region" aria-label="Stereo playlist">
+<div class="bar4"><span class="tiny4">PENTHOUSE &nbsp; / &nbsp; STEREO</span><button id="fold4" aria-label="Close playlist">✕</button></div>
+<div class="bar4" style="justify-content:flex-start;gap:17px;margin:8px 0"><i class="art4" id="hero4"></i><div><span class="tiny4" id="status4"></span><strong id="piece4"></strong><small id="stamp4"></small></div></div>
+<input id="seek4" type="range" min="0" max="1000" value="0" aria-label="Track position">
+<div class="bar4" style="justify-content:center;margin-bottom:12px"><button id="before4" aria-label="Previous track">❮❮</button><button id="run4" style="width:94px">▶ Play</button><button id="after4" aria-label="Next track">❯❯</button></div>
+<div id="songs4"></div></div><div id="reader" hidden>
+  <section id="gadget" hidden role="dialog" aria-modal="true" aria-label="SAM’s smartphone">
+   <div id="notch"></div><button class="dismiss" aria-label="Put phone down"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg></button>
+   <div id="clock"></div><div id="today"></div>
+   <div class="gadgetLabel">PENTHOUSE</div>
+   <div id="remoteBtns">
+    <button data-switch="lights"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-sun"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg> Ceiling<small></small></button>
+    <button data-switch="shade"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-sun"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+  <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg> Shades<small></small></button>
+    <button data-switch="desk"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-lamp"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 20h6" />
+  <path d="M12 20v-8" />
+  <path d="M5 12h14l-4 -8h-6z" />
+</svg> Desk<small></small></button>
+    <button data-switch="read"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-bulb"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" />
+</svg> Reading<small></small></button>
+    <button data-switch="tv"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-device-tv"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+  <path d="M16 3l-4 4l-4 -4" />
+</svg> Television<small></small></button>
+    <button data-switch="vault"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-lock-open"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M5 11m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M8 11v-5a4 4 0 0 1 8 0" />
+</svg> Gallery<small></small></button>
+   </div>
+   <div id="cinema4"><div class="bar4"><span class="tiny4"> SCREEN</span><button id="power4">Off</button></div><button id="film0">01　Notice Me</button><button id="film1">02　Interactional Feedback</button><button id="film2">03　Anxiety Got Framed</button><button id="music4">♫　Open playlist</button></div><button id="drop">Put phone down</button>
+  </section>
+  <section id="bindery" hidden role="dialog" aria-modal="true" aria-label="Inspect book" style="border-radius:16px;background:radial-gradient(ellipse at 42% 25%,#574536,#191817);text-align:center;color:#fff4db;padding:14px"><h3 id="volumeName" style="font:500 14px system-ui;letter-spacing:2px"></h3><canvas id="volume" style="display:block;width:min(78vw,520px);height:62dvh;touch-action:none;cursor:grab"></canvas><div style="font:14px system-ui;margin:8px">Drag to rotate</div><div style="display:flex;justify-content:center;gap:12px"><button style="padding:10px 20px;border-radius:20px;background:#ffe5af;color:#16130e" id="reverse">Turn over</button> <button style="border-radius:20px;padding:10px 24px;background:#fff2" id="shelve">Put back</button></div></section><section id="folio4" role="dialog" aria-modal="true" aria-label="Reading room" hidden>
+<div class="bar4"><button id="shut4" aria-label="Return to the penthouse">✕</button><div id="title4"></div>
+<button id="listen4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16v-4a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2zM21 13h-4v8h2a2 2 0 0 0 2-2z"/></svg><span>Listen</span></button>
+<input id="soundSeek" type="range" value="0" min="0" max="1000" aria-label="Narration position"><button id="zoom4">Zoom +</button></div>
+<div id="tray4" hidden></div><div id="desk4"><div id="page4"><img id="paper4" draggable="false"></div></div>
+<div class="bar4 turns5"><button id="flipL" aria-label="Previous page">‹</button><button id="count4" title="Browse all pages" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M1 1h5v5H1zM10 1h5v5h-5zM1 10h5v5H1zM10 10h5v5h-5z"/></svg><span id="number4" aria-live="polite"></span></button><button id="flipR" aria-label="Next page">›</button></div></section>
+  <section id="instructions" hidden class="shadeUI" role="dialog" aria-modal="true" aria-label="Room controls">
+   <button class="dismiss" aria-label="Close controls"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg></button>
+   <h2>Through SAM’s eyes</h2>
+   <p>Drag to look around or press <b>F</b> for mouse look. Walk with <b>W A S D</b> or the thumbstick. Use the arrow keys to look and hold Shift to move faster.</p>
+   <p>Tap a glowing marker to approach and use an object, or aim at it and press <b>E</b>. Tap the floor to move. <b>H</b> toggles the markers.</p>
+   <p>For flight, select Suit Up in orbit and enter Explore once airborne. Use Space to rise and C to descend.</p>
+   <button id="resume">Back to the room</button>
+  </section>
+ </div>
+</div>
+<aside class="glass" id="fitting" hidden aria-label="Model editor">
+<div class="row"><h2>Model editor</h2><div class="history"><button id="undoFit" title="Undo edit" aria-label="Undo edit"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-back-up"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 14l-4 -4l4 -4" />
+  <path d="M5 10h11a4 4 0 1 1 0 8h-1" />
+</svg></button><button id="redoFit" title="Redo edit" aria-label="Redo edit"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-forward-up"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M15 14l4 -4l-4 -4" />
+  <path d="M19 10h-11a4 4 0 1 0 0 8h1" />
+</svg></button><button id="closeFit" title="Close editor" aria-label="Close editor"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg></button></div></div>
+<div class="tabs" role="group" aria-label="Editing tools"><button id="tabShape" aria-pressed="true">Shape</button><button id="tabSurface" aria-pressed="false">Surface</button><button id="tabFace" aria-pressed="false">Face</button><button id="tabGuide" aria-pressed="false">Guide</button></div>
+<div class="fitpage" id="fitShape">
+<div class="shapeSections" role="group" aria-label="Shape controls"><button id="showSkull" aria-pressed="true">Head</button><button id="showBuild" aria-pressed="false">Tailoring</button></div>
+<div id="shapeHead"><div id="skullAngles" role="group" aria-label="Check head silhouette">
+<button id="turnLeft" title="Left profile" aria-label="Left profile">Left</button><button id="turnFront" title="Front view" aria-label="Front view">Front</button><button id="turnRight" title="Right profile" aria-label="Right profile">Right</button><button id="turnBack" title="Rear view" aria-label="Rear view">Back</button>
+</div></div><div id="shapeBody" hidden></div></div>
+<div class="fitpage" id="fitSurface" hidden></div>
+<div class="fitpage" id="fitFace" hidden>
+<div class="guideHead"><span id="faceLabel"></span><button id="defaultFace" title="Clear expression and return to SAM controls" aria-label="Clear expression and return to SAM controls"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-restore"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />
+  <path d="M3 4.001v5h5" />
+  <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg></button></div>
+<div id="faceRows"></div>
+<button id="openProfile" class="secondary" title="Read supported controls from a CC5 FaceKeyProfile JSON file" aria-label="Read supported controls from a CC5 FaceKeyProfile JSON file"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-file-upload"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M12 11v6" />
+  <path d="M9.5 13.5l2.5 -2.5l2.5 2.5" />
+</svg> Load face profile JSON</button>
+<input hidden id="faceInput" type="file" accept=".json">
+</div><div class="fitpage" id="fitGuide" hidden>
+<div class="guideHead"><span id="guideName">CC5 Headshot</span><button id="stock" title="Restore included measurements" aria-label="Restore included measurements"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-restore"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />
+  <path d="M3 4.001v5h5" />
+  <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg></button></div>
+<svg id="plot" viewBox="0 0 240 86" role="img" aria-label="Cross section from tip of nose to cheek"><path d="M8 19H232M8 42H232M8 65H232" stroke="#dededc" stroke-dasharray="3 4" fill="none"/><path id="refLine" stroke="#a12235" fill="none" stroke-width="2"/><path id="samLine" stroke="#35363a" fill="none" stroke-width="2"/></svg>
+<div class="legend"><span>Fitted nose</span><span>Guide</span></div>
+<div id="weights"></div>
+<p id="guideText">Use a full-body CC5 Headshot OBJ as a guide for the nose and chest. Measurements stay on this device.</p>
+<button id="pickGuide" class="secondary"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-file-upload"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M12 11v6" />
+  <path d="M9.5 13.5l2.5 -2.5l2.5 2.5" />
+</svg> Load reference OBJ</button>
+<input id="guideFile" type="file" accept=".obj" hidden>
+</div>
+<div class="savegroup"><button id="restoreFit" title="Restore the fit saved in this file" aria-label="Restore the fit saved in this file"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-restore"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M3.06 13a9 9 0 1 0 .49 -4.087" />
+  <path d="M3 4.001v5h5" />
+  <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+</svg> Reset edits</button><button id="exportMesh" title="Export untextured mesh in its current pose" aria-label="Export untextured mesh in its current pose"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-file-3d"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M12 13.5l4 -1.5" />
+  <path d="M8 11.846l4 1.654v4.5l4 -1.846v-4.308l-4 -1.846z" />
+  <path d="M8 12v4.2l4 1.8" />
+</svg> Export OBJ</button></div>
+<button id="downloadFit"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-download"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+  <path d="M7 11l5 5l5 -5" />
+  <path d="M12 4l0 12" />
+</svg> Save HTML copy</button>
+<output id="editorMsg" role="status" hidden></output></aside>
+<aside id="panel" class="glass" hidden><div class="row"><h2>Pose controls</h2><button id="close" title="Close pose controls" aria-label="Close pose controls"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-x"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M18 6l-12 12" />
+  <path d="M6 6l12 12" />
+</svg></button></div>
+<div id="sliders"></div><button id="clear">Reset pose</button></aside>
+<div id="amount" class="glass" hidden><label for="progress">Particles <output id="percent"></output></label><input id="progress" type="range" min="0" max="1000" value="0"></div>
+<nav class="glass" aria-label="Avatar actions">
+<button id="smile" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-mood-smile"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 10l.01 0" />
+  <path d="M15 10l.01 0" />
+  <path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
+</svg> Smile</button>
+<button id="talk" aria-pressed="false" title="Preview speech movements without audio" aria-label="Preview speech movements without audio"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-wave-sine"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M21 12h-2c-.894 0 -1.662 -.857 -1.761 -2c-.296 -3.45 -.749 -6 -2.749 -6s-2.5 3.582 -2.5 8s-.5 8 -2.5 8s-2.452 -2.547 -2.749 -6c-.1 -1.147 -.867 -2 -1.763 -2h-2" />
+</svg> Talk</button>
+<button id="voice" title="Lip sync to a local recording" aria-label="Lip sync to a local recording"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-file-music"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M11 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M12 16l0 -5l2 1" />
+</svg> <span id="voiceName">Audio</span></button>
+<button id="wave"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hand-stop"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M8 13v-7.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M11 5.5v-2a1.5 1.5 0 1 1 3 0v8.5" />
+  <path d="M14 5.5a1.5 1.5 0 0 1 3 0v6.5" />
+  <path d="M17 7.5a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7a69.74 69.74 0 0 1 -.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47" />
+</svg> Wave</button>
+<button id="pose" aria-expanded="false" aria-controls="panel"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-adjustments-horizontal"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 6l8 0" />
+  <path d="M16 6l4 0" />
+  <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 12l2 0" />
+  <path d="M10 12l10 0" />
+  <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M4 18l11 0" />
+  <path d="M19 18l1 0" />
+</svg> Pose</button>
+<div class="divider"></div>
+
+<button id="suit" aria-pressed="false"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-hexagon-3d"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M19 6.844a2.007 2.007 0 0 1 1 1.752v6.555c0 .728 -.394 1.399 -1.03 1.753l-6 3.844a2 2 0 0 1 -1.942 0l-6 -3.844a2.007 2.007 0 0 1 -1.029 -1.752v-6.556c0 -.729 .394 -1.4 1.029 -1.753l6 -3.583a2.05 2.05 0 0 1 2 0l6 3.584h-.03z" />
+  <path d="M12 16.5v4.5" />
+  <path d="M4.5 7.5l3.5 2.5" />
+  <path d="M16 10l4 -2.5" />
+  <path d="M12 7.5v4.5l-4 2" />
+  <path d="M12 12l4 2" />
+  <path d="M12 16.5l4 -2.5v-4l-4 -2.5l-4 2.5v4z" />
+</svg> <span id="suitlabel">Suit Up</span></button>
+<button hidden id="shoot" title="Charge the palm and fire at the viewer" aria-label="Charge the palm and fire at the viewer"><svg aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="icon icon-tabler icons-tabler-outline icon-tabler-bolt"
+>
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" />
+</svg> <span id="shotlabel">Shoot</span></button></nav>
+<canvas hidden id="fracture" aria-hidden="true"></canvas>
+<input hidden id="file" type="file" accept="audio/*">
+<output id="note" role="alert" hidden style="position:absolute;bottom:122px;background:#fff;border-radius:12px;padding:12px;left:50%;transform:translateX(-50%)">Choose a playable audio file.</output>
+<div id="loader" role="status">Loading SAM…</div>
+<!--
+Drop this file into your project. Example
+<iframe id="sam" title="SAM" src="SAM.html" allow="fullscreen" style="border:0;width:100%;height:90vh"></iframe>
+After load, the same-origin frame exposes window.SAM. Values in degrees or 0..1.
+const avatar = document.getElementById('sam').contentWindow.SAM
+await avatar.ready
+avatar.setPose({yaw:15,pitch:-4,roll:2,neck:8,smile:0.6})
+avatar.wave()
+avatar.setViseme('O', 0.8)   // A E I O U F M rest, or {open,round,wide}
+avatar.setViseme('rest')
+avatar.suitUp()      // tap, assemble, rise and charge the left palm
+avatar.shoot()       // while hovering, charge and fire
+avatar.normalSuit() // descend, then unpack the armor
+avatar.disintegrate()
+avatar.respawn()
+avatar.setParticles(0.5)
+avatar.view('face')  // body, bust, face, cloth
+avatar.orbit(90, 6)
+avatar.zoom(2)
+await avatar.playAudio(file) // File or ArrayBuffer, from a user gesture
+avatar.stopAudio()
+avatar.reset()
+For local files or a different origin, listen for a message from the frame
+with data.type === 'sam:ready', then call the same commands via postMessage.
+frame.contentWindow.postMessage({type:'sam:control',action:'setViseme',args:['O',0.65]}, targetOrigin)
+Use the frame's exact origin when served over HTTP, or '*' for local file URLs.
+Feed timed visemes from your voice system. The Talk button only previews motion.
+
+Production notes
+The build fits 478-point landmarks with https://github.com/yakhyo/mediapipe-face-mesh-onnx
+and estimates depth via https://github.com/DepthAnything/Depth-Anything-V2 (Small).
+Local voice support embeds HeadAudio and its English mixed-speaker model.
+An additional expression atlas was generated with the built-in image generator.
+Create a photorealistic 2x2 facial expression texture reference atlas using the EXACT SAME adult man SAM as the provided medium shot. Four very close headshots from his forehead down to his chin with level and identical positioning and scale, each perfectly frontal, neutral soft studio light as per the source, bright neutral gray background, square 2048x2048 final image, no borders or labels. Focus on his very specific asymmetrical features, dark eyes, eyelids and brows, slight black stubble on upper lip and jaw, textured olive skin, natural irregularities and fine pores. Each view is a real photograph with a different expression. Upper left: a warm genuine wide smile showing a natural row of upper teeth, cheeks lifting, smiling eyes. Upper right: articulating a relaxed, open 'ah' vowel sound with tongue, upper and lower teeth and inner mouth naturally visible, teeth apart, lips open. Lower left: eyelids completely CLOSED, relaxed expression, lips lightly together, face calm. Lower right: articulating the rounded 'O' vowel with pursed lips, eyes open. No retouching or polish, no makeup, no glamour, no cartoons, no airbrushing. Stay faithful to SAM. Need an even four equal quadrants with the nose of each at their center. No text. 
+
+The front portrait and full-body photo were supplied as references.
+Side, back and hand texture sheets are synthetic estimates.
+The three reference prompts used with the built-in image generator follow.
+
+Use case: identity-preserve. Create a landscape photographic 3D artist's head turnaround texture sheet from these two studio photos of SAM. First photo is the exact identity, second supporting. EXACTLY TWO head portraits equally spaced side by side, aligned at the eyes, on a solid white background. LEFT HALF: perfect 90 degree side profile facing RIGHT, nose pointing right, near ear fully visible, looking straight ahead to image right, closed neutral mouth. RIGHT HALF: straight BACK view of his head looking directly away so we can see the back hair, ears and nape. Both views tightly framed from just above hair to base of neck with only top edge of white shirt collar and dark navy jacket at bottom. Leave a clean margin around the entire hair in both views. Capture at identical scale and elevation, orthographic long lens, even shadowless softbox lighting matching source. Preserve original thick dark swept hairstyle, slight stubble, heavy brows, detailed realistic olive skin pores and exact age, head proportions and features. No labels or layout elements. Real photography, no stylization, no beautification, no additional views.
+
+Use case: identity-preserve. Reconstruct the same man SAM as the two supplied images in a photorealistic full length studio character turnaround sheet for 3D modeling. First image: identity. Second image: exact proportions, outfit and pose. Vertical 2:3 image. TWO FULL BODY PHOTOS side by side at same height, plain white background, each fills half of the frame. Left photo is perfect 90 degree side profile facing toward image RIGHT with his nose pointing right. Right photo is a direct straight BACK view looking away from the viewer. Keep exact navy two-button tailored business suit, matching navy trousers, white dress shirt, dark crimson necktie, black lace up dress shoes, silver watch on his left wrist. In both photos his right hand is in his pocket and his LEFT arm hangs naturally with silver watch as in full body reference. Preserve exact dark wavy side swept hair, thick eyebrows, olive skin tone, stubble and strong jawline, age, physique, proportions and stance. Neutral closed mouth, erect stance, floor at same level. Crisp real studio photography, orthographic long lens and even softbox lighting matching the original. Include both soles and top of hair. No text, graphics, other people, borders, extra views or labels.
+
+Create a photorealistic 3D artist's texture reference sheet of this man's left hand in an open, relaxed "hello" wave pose using the photos for skin tone, age, physique, and exact silver watch and suit reference. Two photographs side by side, framing just from a little below wrist to the tips of the fingers on plain white. Left half: palm facing straight at viewer, vertical fingers gently splayed apart and pointing UP, thumb pointing to image RIGHT. Right half: back of the exact same hand, vertical fingers pointing UP, same spread, thumb to image LEFT. Straight-on orthographic, both at identical size and aligned. Fingers must be naturally spaced for a wave, clearly separated. Realistic masculine olive skin, natural trimmed fingernails, no rings, matching polished silver linked watch on wrist with white shirt sleeve and dark navy suit cuff only at very bottom. Bright soft even lighting matching photos, sharp accurate real skin details. No portraits or bodies, only two hand views, no text, no marks, no dividers.
+-->
+<script id="sam-fit" type="application/json">{"values":{"rear":-15,"fore":8,"vault":-13,"earSet":5,"shoulders":0,"slope":0,"depth":0,"collar":0,"nose":0,"ears":0,"cuff":0,"loft":0,"fibers":0,"stubble":0,"warm":0,"complexion":0,"textile":0,"nasalGuide":53,"bodyGuide":50,"contour":100,"headSize":108},"reference":{"noseSections":[[1,0.944,0.8442,0.6574,0.4599,0.2889,0.2276,0.2078,0.1747,0.0958,0],[1,0.9489,0.8663,0.7526,0.6584,0.4816,0.2295,0.1348,0.0877,0.0877,0],[1,0.9518,0.8676,0.7695,0.676,0.5042,0.2518,0.0977,0.0835,0.0127,0],[1,0.971,0.9092,0.8418,0.6803,0.503,0.2439,0.1518,0.1518,0.0919,0],[1,0.9756,0.828,0.4912,0.5206,0.4353,0.221,0.1339,0.0892,0,0]],"torsoDepthCm":[13.625,15.81,17.666,19.085,20.357,21.252,22,22.065,21.633,20.707],"heightCm":178.34,"method":"Local CC5 Headshot guide measurements, applied to the SAM cage"}}</script>
+<script>window.SAM={ready:new Promise((ok,fail)=>{window.readySAM=ok;window.failedSAM=fail})}</script><script>
+(async()=>{
+ const status=document.getElementById('preparing6')
+ try{
+ const r=await fetch('room-32c5af558.bin')
+ if(!r.ok)throw Error(r.status)
+ const blob=await new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'text/javascript'}}).blob()
+ const url=URL.createObjectURL(blob),script=document.createElement('script')
+ script.src=url;script.onload=()=>URL.revokeObjectURL(url)
+ script.onerror=()=>status.textContent='Room unavailable. Reload to try again.'
+ document.body.append(script)
+ }catch(e){status.textContent='Room unavailable. Check your connection and reload.';console.error(e)}
+})()
+</script></body></html>
