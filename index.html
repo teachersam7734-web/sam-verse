@@ -1138,10 +1138,10 @@ Create a photorealistic 3D artist's texture reference sheet of this man's left h
 (async()=>{
  const status=document.getElementById('preparing6')
  try{
- const r=await fetch('room-1792e2dcb.bin')
+ const r=await fetch('room-2e21ac40f.bin')
  if(!r.ok)throw Error(r.status)
  let bytes=0
- const stream=r.body.pipeThrough(new TransformStream({transform(chunk,c){bytes+=chunk.length;c.enqueue(chunk);status.textContent='Entering Sam Verse · '+Math.min(100,Math.floor(100*bytes/15198049))+'%'}}))
+ const stream=r.body.pipeThrough(new TransformStream({transform(chunk,c){bytes+=chunk.length;c.enqueue(chunk);status.textContent='Entering Sam Verse · '+Math.min(100,Math.floor(100*bytes/15197990))+'%'}}))
  const blob=await new Response(stream.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'text/javascript'}}).blob()
  const url=URL.createObjectURL(blob),script=document.createElement('script')
  script.src=url;script.onload=()=>URL.revokeObjectURL(url)
